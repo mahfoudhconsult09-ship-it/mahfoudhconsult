@@ -291,3 +291,7 @@ section[id],article[id]{scroll-margin-top:72px}
 
 .portrait{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 50% 46%,#000 72%,transparent 100%);filter:drop-shadow(0 24px 30px rgba(10,15,28,.22))}
 .phead .portrait{margin-top:8px}
+
+.shot{margin-top:14px}
+.shot img{display:block;max-width:100%;height:auto;max-height:420px;width:auto;border-radius:12px;border:1px solid var(--line,#d6dbe6)}
+.shot .note{margin:0}

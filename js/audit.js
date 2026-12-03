@@ -36,7 +36,12 @@
     var left = el("div");
     left.appendChild(el("div", "mono", d.sample ? "Sample result, not a real site" : "Result for " + d.site.replace(/^https?:\/\//, "")));
     var sc = el("div", "score", String(d.score)); sc.appendChild(el("small", "", "/100")); left.appendChild(sc);
-    left.appendChild(el("p", "note", d.pages + " page" + (d.pages === 1 ? "" : "s") + " checked across six layers. Plates that are blue are healthy, amber needs work, orange needs fixing first."));
+    left.appendChild(el("p", "note", d.pages + " page" + (d.pages === 1 ? "" : "s") + " checked across seven layers. Plates that are blue are healthy, amber needs work, orange needs fixing first."));
+    if (d.status) left.appendChild(el("div", "mono", d.status));
+    var shotBox = el("div", "shot");
+    if (d.shot) { var im = el("img"); im.src = d.shot; im.alt = "Screenshot of the home page as seen on mobile"; im.loading = "lazy"; shotBox.appendChild(im); }
+    else shotBox.appendChild(el("p", "note", d.sample ? "Preview appears on live results." : "No preview. Add a PSI_KEY environment variable in Netlify to include a screenshot of your home page."));
+    left.appendChild(shotBox);
     var scene = el("div", "scene"), stack = el("div", "stack");
     
     d.plates.forEach(function (p, i) {
@@ -77,7 +82,7 @@
     e.preventDefault();
     var url = norm(input.value);
     if (!url) { statusEl.textContent = "Enter a full website address, like yourstore.com."; input.focus(); return; }
-    btn.disabled = true; statusEl.textContent = "Crawling your site and scoring six layers. This takes 10 to 30 seconds."; out.hidden = true;
+    btn.disabled = true; statusEl.textContent = "Crawling your site and scoring seven layers. This takes 10 to 30 seconds."; out.hidden = true;
     var ctl = new AbortController(), to = setTimeout(function () { ctl.abort(); }, 55000);
     fetch("/api/audit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: url }), signal: ctl.signal })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })

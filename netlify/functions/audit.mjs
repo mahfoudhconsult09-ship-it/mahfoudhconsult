@@ -1,4 +1,4 @@
-// Stack Audit: crawls a public site and scores it in six layers.
+// Stack Audit: crawls a public site and scores it in seven layers (Google checks included).
 // POST /api/audit {"url":"https://store.com"}  ->  { score, plates:[{id,label,score,issues:[...]}], ... }
 // No API key needed. Optional env PSI_KEY adds Google PageSpeed to the Speed layer.
 import dns from "node:dns/promises";
@@ -19,9 +19,12 @@ const TRACKERS = {
   "Google Ads": /AW-[0-9]{6,}|googleadservices/
 };
 const PLATES = [
-  ["content", "Search and content"], ["shopping", "Google Shopping data"], ["trust", "Trust and policies"],
-  ["stack", "Marketing stack"], ["ai", "AI readability"], ["speed", "Mobile and speed"]
+  ["content", "Search and content"], ["shopping", "Shopping feed readiness"], ["trust", "Trust and policies"],
+  ["stack", "Marketing stack"], ["ai", "AI readability"], ["speed", "Mobile and speed"], ["google", "Google checks"]
 ];
+// Each plate is a 0-100 score; the overall score is their average.
+// Status labels: 85+ Healthy, 60-84 Needs Work, below 60 Critical.
+const statusOf = (s) => (s >= 85 ? "Healthy" : s >= 60 ? "Needs Work" : "Critical");
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -164,28 +167,38 @@ export default async (req) => {
     if (!rx.test(low) && !new RegExp("href=[\"'][^\"']*" + k, "i").test(allText)) add("trust", "medium", "No " + k + " page found", why, null, 3);
     else add("trust", "pass", k[0].toUpperCase() + k.slice(1) + " page found", "");
   }
-  if (!/google-site-verification/.test(allText)) add("stack", "low", "No Search Console verification tag", "Fine if you verified by DNS or file. Otherwise verify in Google Search Console.", null, 1);
+  if (!/google-site-verification/.test(allText)) add("google", "low", "No Search Console verification tag", "Fine if you verified by DNS or file. Otherwise verify the site in Google Search Console.", null, 1);
+  else add("google", "pass", "Search Console verification tag found", "");
+  if (!pages.some((p) => /"@type"\s*:\s*"(Product|Offer)"/.test(p.text)) && !allUrls.some((u) => /product|\/p\//i.test(u))) add("google", "low", "No product pages found for Merchant Center", "Merchant Center reads product pages. Skip this if you do not sell products.", null, 1);
   if (!trackers.has("Google Analytics 4") && !trackers.has("Google Tag Manager")) add("stack", "high", "No Google Analytics or Tag Manager", "Install GA4 or GTM so you can measure anything.", null, 5);
   for (const t of ["Pinterest Tag", "Meta Pixel", "Klaviyo"]) if (!trackers.has(t)) add("stack", "low", t + " not detected", "Add it if you run that channel.", null, 2);
   add("stack", "pass", "Detected: " + ([...trackers].join(", ") || "none"), "");
 
   // optional PageSpeed
-  let psi = null;
+  let psi = null, shot = null;
   if (process.env.PSI_KEY) {
     try {
       const r = await fetch("https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=" + encodeURIComponent(start.href) + "&key=" + process.env.PSI_KEY, { signal: AbortSignal.timeout(25000) });
       const d = await r.json(); psi = Math.round(((d.lighthouseResult || {}).categories || {}).performance?.score * 100);
-      if (psi < 50) add("speed", "high", "Google mobile performance score " + psi + "/100", "Compress images, defer scripts and cut third-party tags.", start.href, 10);
-      else if (psi < 90) add("speed", "medium", "Google mobile performance score " + psi + "/100", "There is room to improve LCP and blocking time.", start.href, 4);
-      else add("speed", "pass", "Google mobile performance score " + psi + "/100", "");
+      const data = d.lighthouseResult?.audits?.["final-screenshot"]?.details?.data;
+      if (typeof data === "string" && data.startsWith("data:image/")) shot = data;
+      if (psi < 50) add("google", "high", "Google mobile performance score " + psi + "/100", "Compress images, defer scripts and cut third-party tags.", start.href, 10);
+      else if (psi < 90) add("google", "medium", "Google mobile performance score " + psi + "/100", "There is room to improve LCP and blocking time.", start.href, 4);
+      else add("google", "pass", "Google mobile performance score " + psi + "/100", "");
     } catch {}
   }
 
   const plates = PLATES.map(([id, label]) => {
     const list = issues[id], lost = list.reduce((s, i) => s + i.pts, 0);
     const score = Math.max(0, 100 - Math.min(100, lost * 4));
-    return { id, label, score, issues: list.sort((a, b) => ({ high: 0, medium: 1, low: 2, pass: 3 })[a.sev] - ({ high: 0, medium: 1, low: 2, pass: 3 })[b.sev]) };
+    return { id, label, score, status: statusOf(score), issues: list.sort((a, b) => ({ high: 0, medium: 1, low: 2, pass: 3 })[a.sev] - ({ high: 0, medium: 1, low: 2, pass: 3 })[b.sev]) };
   });
   const score = Math.round(plates.reduce((s, p) => s + p.score, 0) / plates.length);
-  return json({ site: start.href, pages: pages.length, score, psi, plates, at: new Date().toISOString() });
+  const fixFirst = plates.flatMap((p) => p.issues.filter((i) => i.sev === "high").map((i) => ({ plate: p.label, msg: i.msg, fix: i.fix }))).slice(0, 5);
+  return json({
+    site: start.href, pages: pages.length, score, status: statusOf(score), psi, shot,
+    plates, fixFirst,
+    google: { pagespeed: psi === null ? "Not run. Add a PSI_KEY environment variable to include it." : psi },
+    at: new Date().toISOString()
+  });
 };
