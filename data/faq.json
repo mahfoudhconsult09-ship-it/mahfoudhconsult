@@ -379,18 +379,6 @@
   "a": "Yes, Mahfoudh is a Computer Science student at Yakubu Gowon University of Abuja, and he works on client projects alongside his studies."
  },
  {
-  "id": "social",
-  "keys": [
-   "social media",
-   "instagram",
-   "facebook",
-   "social links",
-   "social accounts",
-   "follow you"
-  ],
-  "a": "You can find Mahfoudh on Instagram and Facebook as @mahfoudhconsult. The footer of this website has all his links."
- },
- {
   "id": "fiverr",
   "keys": [
    "fiverr"
