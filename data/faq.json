@@ -1,0 +1,467 @@
+[
+ {
+  "id": "greet",
+  "keys": [
+   "hi",
+   "hello",
+   "hey",
+   "good morning",
+   "good afternoon",
+   "good evening",
+   "salam",
+   "assalamu alaikum",
+   "hiya",
+   "greetings"
+  ],
+  "a": "Hello, welcome! I can answer questions about Mahfoudh's services, past work, process and how to get in touch. What would you like to know?"
+ },
+ {
+  "id": "thanks",
+  "keys": [
+   "thanks",
+   "thank you",
+   "thx",
+   "appreciate it",
+   "thanks a lot"
+  ],
+  "a": "You're welcome! If you'd like to take the next step, the Contact page is the best place to reach Mahfoudh."
+ },
+ {
+  "id": "bye",
+  "keys": [
+   "bye",
+   "goodbye",
+   "see you",
+   "later",
+   "good night"
+  ],
+  "a": "Goodbye, and thanks for visiting! Reach out any time through the Contact page."
+ },
+ {
+  "id": "howareyou",
+  "keys": [
+   "how are you",
+   "how r you",
+   "how you doing",
+   "how are you doing",
+   "how you dey",
+   "you okay"
+  ],
+  "a": "I'm doing well, thank you for asking. How can I help you today?"
+ },
+ {
+  "id": "who",
+  "keys": [
+   "who are you",
+   "what are you",
+   "are you a bot",
+   "are you ai",
+   "are you human",
+   "are you real",
+   "what is this"
+  ],
+  "a": "I'm this website's simple assistant. I answer questions about Mahfoudh's work from information published here. For a real conversation, use the Contact page."
+ },
+ {
+  "id": "name",
+  "keys": [
+   "your name",
+   "what is your name",
+   "whats your name",
+   "who is mahfoudh",
+   "who is mahfoudh musa",
+   "who is he"
+  ],
+  "a": "Mahfoudh Musa is a Computer Science student and digital builder based in Abuja, Nigeria. He works on websites, online stores, SEO, marketing and design."
+ },
+ {
+  "id": "about",
+  "keys": [
+   "about you",
+   "tell me about",
+   "about mahfoudh",
+   "who do you work",
+   "background",
+   "introduce yourself"
+  ],
+  "a": "Mahfoudh is a Computer Science student in Abuja, Nigeria, who builds websites, online stores and marketing systems. He combines technical skills with design and search optimisation to help businesses get found and sell online."
+ },
+ {
+  "id": "services",
+  "keys": [
+   "services",
+   "what do you do",
+   "what do you offer",
+   "what can you do",
+   "what can you do for me",
+   "what do you provide",
+   "offer"
+  ],
+  "a": "Mahfoudh offers: website and web app development, e-commerce development and optimisation, SEO and search visibility, Google Merchant Center and Shopping, Pinterest marketing, email marketing with Klaviyo, AI tools and automation, and graphic design, video and motion. The Services page has the details."
+ },
+ {
+  "id": "web",
+  "keys": [
+   "website",
+   "web design",
+   "build a website",
+   "web app",
+   "landing page",
+   "web development",
+   "my site",
+   "make a site",
+   "create a website"
+  ],
+  "a": "Yes, Mahfoudh builds websites and web apps, from simple landing pages to multi-page sites, designed to work well on phones. Use the Contact page to discuss what you need."
+ },
+ {
+  "id": "ecom",
+  "keys": [
+   "ecommerce",
+   "e-commerce",
+   "online store",
+   "shopify",
+   "woocommerce",
+   "store setup",
+   "sell online",
+   "my store",
+   "payment integration",
+   "payments"
+  ],
+  "a": "Mahfoudh sets up and improves online stores, including Shopify, product setup and payment integration. He can also work on the store's speed and layout. The Contact page is the best place to talk about your store."
+ },
+ {
+  "id": "seo",
+  "keys": [
+   "seo",
+   "search engine",
+   "google ranking",
+   "rank on google",
+   "keywords",
+   "keyword research",
+   "get found",
+   "search visibility"
+  ],
+  "a": "Mahfoudh does on-page SEO, keyword research, content strategy and analytics, so your pages can be found on Google. The free audit on this site also checks your basic SEO."
+ },
+ {
+  "id": "merchant",
+  "keys": [
+   "google shopping",
+   "merchant center",
+   "product feed",
+   "shopping ads",
+   "google merchant"
+  ],
+  "a": "Yes, Mahfoudh helps with Google Merchant Center and Google Shopping setup, including product data that Google needs to show your products."
+ },
+ {
+  "id": "pinterest",
+  "keys": [
+   "pinterest",
+   "pin",
+   "pins"
+  ],
+  "a": "Yes, Mahfoudh offers Pinterest marketing as part of his service list. Use the Contact page to talk about your Pinterest goals."
+ },
+ {
+  "id": "email",
+  "keys": [
+   "email marketing",
+   "klaviyo",
+   "newsletter",
+   "email flows",
+   "email campaigns",
+   "email list",
+   "mailing"
+  ],
+  "a": "Mahfoudh works on email marketing with Klaviyo, including email sequences and campaigns, so customers keep coming back."
+ },
+ {
+  "id": "ai",
+  "keys": [
+   "ai tools",
+   "automation",
+   "chatbot",
+   "ai agent",
+   "ai",
+   "artificial intelligence",
+   "machine learning"
+  ],
+  "a": "Mahfoudh builds practical AI tools and automations, such as assistants and tools that do one job well. This website's chat is one example of his work."
+ },
+ {
+  "id": "design",
+  "keys": [
+   "graphic design",
+   "logo",
+   "poster",
+   "flyer",
+   "graphics",
+   "video editing",
+   "video",
+   "motion design",
+   "motion graphics",
+   "canva",
+   "social media design",
+   "banner"
+  ],
+  "a": "Mahfoudh does graphic design, video editing and motion design for social media and marketing. He uses Canva and other tools for posters, flyers, banners and short videos."
+ },
+ {
+  "id": "process",
+  "keys": [
+   "how do you work",
+   "process",
+   "steps",
+   "workflow",
+   "how it works"
+  ],
+  "a": "Mahfoudh's process has five steps: understand what you need, plan the work, create it, refine it with you, then deliver."
+ },
+ {
+  "id": "timeline",
+  "keys": [
+   "how long",
+   "timeline",
+   "how fast",
+   "delivery time",
+   "when will it be done",
+   "turnaround",
+   "deadline"
+  ],
+  "a": "It depends on the project's size. Share your deadline and what you need on the Contact page, and Mahfoudh will confirm a timeline."
+ },
+ {
+  "id": "price",
+  "keys": [
+   "price",
+   "prices",
+   "pricing",
+   "cost",
+   "how much",
+   "rates",
+   "budget",
+   "charge",
+   "fee",
+   "fees",
+   "quote",
+   "starting price",
+   "logo price",
+   "website price"
+  ],
+  "a": "These are starting prices for standard packages, not fixed prices. The final price depends on your project, so use the Contact page to confirm. Logo design: from $200. Short social media video edit: from $50. Pinterest setup (profile, boards and 10 pins): from $300. Email setup with Klaviyo (welcome and abandoned cart flows): from $300. Basic website (up to 5 pages): from $1,500. SEO, online stores and custom projects are quoted separately on the Contact page."
+ },
+ {
+  "id": "hire",
+  "keys": [
+   "hire",
+   "hire you",
+   "work with you",
+   "start a project",
+   "get started",
+   "start",
+   "new project",
+   "commission"
+  ],
+  "a": "Great! Use the Contact page to tell Mahfoudh about your project. You can also message him on WhatsApp for a quicker reply."
+ },
+ {
+  "id": "contact",
+  "keys": [
+   "contact",
+   "reach you",
+   "reach out",
+   "email you",
+   "phone",
+   "call you",
+   "whatsapp",
+   "how do i contact",
+   "get in touch",
+   "message you"
+  ],
+  "a": "You can reach Mahfoudh through the Contact page on this website, by email at mahfoudhdigital006@gmail.com, or on WhatsApp at wa.me/qr/I7T7C37PKJVEA1."
+ },
+ {
+  "id": "location",
+  "keys": [
+   "where are you",
+   "location",
+   "where are you based",
+   "based",
+   "country",
+   "nigeria",
+   "abuja",
+   "city",
+   "where do you live"
+  ],
+  "a": "Mahfoudh is based in Abuja, Nigeria, and works with clients remotely."
+ },
+ {
+  "id": "availability",
+  "keys": [
+   "available",
+   "availability",
+   "free this week",
+   "are you free",
+   "available for work",
+   "open for work"
+  ],
+  "a": "Availability changes, so please check with Mahfoudh directly through the Contact page or WhatsApp."
+ },
+ {
+  "id": "audit",
+  "keys": [
+   "audit",
+   "free audit",
+   "check my site",
+   "analyse my site",
+   "analyze my site",
+   "website check",
+   "site check",
+   "review my site"
+  ],
+  "a": "Yes, this site has a free audit tool at the Free Audit page. Enter your website address and it checks your site's search, speed, trust and marketing basics."
+ },
+ {
+  "id": "portfolio",
+  "keys": [
+   "portfolio",
+   "past work",
+   "examples",
+   "samples",
+   "work samples",
+   "your work",
+   "show me your work",
+   "case studies"
+  ],
+  "a": "You can see Mahfoudh's work on the Work page of this website."
+ },
+ {
+  "id": "products",
+  "keys": [
+   "products",
+   "apps",
+   "your projects",
+   "tools you built",
+   "your products",
+   "what have you built",
+   "built"
+  ],
+  "a": "Mahfoudh has built several products and tools. The Work page lists them with their current status."
+ },
+ {
+  "id": "skills",
+  "keys": [
+   "skills",
+   "tech stack",
+   "technologies",
+   "languages",
+   "what tools do you use",
+   "html",
+   "css",
+   "javascript",
+   "wordpress",
+   "coding"
+  ],
+  "a": "Mahfoudh works with HTML, CSS, JavaScript, WordPress and Shopify, and uses SEO, Klaviyo and design tools alongside them."
+ },
+ {
+  "id": "student",
+  "keys": [
+   "student",
+   "study",
+   "university",
+   "school",
+   "are you a student",
+   "degree"
+  ],
+  "a": "Yes, Mahfoudh is a Computer Science student at Yakubu Gowon University of Abuja, and he works on client projects alongside his studies."
+ },
+ {
+  "id": "social",
+  "keys": [
+   "social media",
+   "instagram",
+   "facebook",
+   "social links",
+   "social accounts",
+   "follow you"
+  ],
+  "a": "You can find Mahfoudh on Instagram and Facebook as @mahfoudhconsult. The footer of this website has all his links."
+ },
+ {
+  "id": "fiverr",
+  "keys": [
+   "fiverr"
+  ],
+  "a": "You can find Mahfoudh's services on Fiverr at fiverr.com/mahfoudhconsult."
+ },
+ {
+  "id": "substack",
+  "keys": [
+   "substack",
+   "articles",
+   "writing",
+   "blog",
+   "newsletter articles"
+  ],
+  "a": "Mahfoudh writes on Substack at amordelectus.substack.com."
+ },
+ {
+  "id": "github",
+  "keys": [
+   "github",
+   "code",
+   "repository",
+   "repo",
+   "open source"
+  ],
+  "a": "Mahfoudh's GitHub is github.com/mahfoudhconsult09-ship-it."
+ },
+ {
+  "id": "x",
+  "keys": [
+   "twitter",
+   "x account",
+   "x profile"
+  ],
+  "a": "You can follow Mahfoudh on X at x.com/mahfdh210087."
+ },
+ {
+  "id": "revisions",
+  "keys": [
+   "revisions",
+   "changes",
+   "edit after",
+   "fix after",
+   "after delivery",
+   "feedback"
+  ],
+  "a": "Revisions are agreed when the project is quoted. Describe what you need on the Contact page and Mahfoudh will confirm the details."
+ },
+ {
+  "id": "payment",
+  "keys": [
+   "payment methods",
+   "how to pay",
+   "pay",
+   "deposit",
+   "bank transfer",
+   "paypal",
+   "payment terms"
+  ],
+  "a": "Payment terms are agreed with each client before the work starts. Use the Contact page to ask about the options."
+ },
+ {
+  "id": "help",
+  "keys": [
+   "help",
+   "what can you help with",
+   "what can i ask",
+   "options",
+   "menu"
+  ],
+  "a": "I can answer questions about Mahfoudh's services, past work, process, pricing approach, availability and contact details. Just type your question."
+ }
+]

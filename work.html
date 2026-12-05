@@ -56,8 +56,14 @@
 </div></footer>
 <button id="to-top" class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="js/site.js" defer></script>
-<div id="assistant"></div>
-<script src="js/assistant.js" defer></script>
+<button id="chat-open" class="chat-open" type="button" aria-expanded="false" aria-controls="chat-panel">Chat with me</button>
+<section id="chat-panel" class="chat-panel" aria-label="Site chat" hidden>
+  <header class="chat-head"><b>Ask about my work</b><button id="chat-close" type="button" aria-label="Close chat">&times;</button></header>
+  <div id="chat-log" class="chat-log" aria-live="polite"></div>
+  <form id="chat-form" class="chat-form"><label class="sr" for="chat-input">Your question</label><input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="Type your question"><button id="chat-send" type="submit">Send</button></form>
+</section>
+<script src="js/chat.js" defer></script>
+
 <script src="js/lenis.min.js" defer></script>
 <script src="js/fx.js" defer></script>
 

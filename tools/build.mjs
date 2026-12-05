@@ -25,7 +25,7 @@ const art = {
 const LAYERS = [
   ["interface", "Interface", "the interface people see first", ["Fast, responsive websites and stores on Shopify, WordPress, or hand-coded HTML, CSS and JavaScript", "Scroll-based 3D sections, including this site, built without a framework", "Accessible by default, with a reduced-motion version for visitors who prefer less movement"]],
   ["products", "Products", "focused tools that solve one problem", ["Six built to date, five live, from order tracking to a Qur'an reading application", "Each shipped end to end: data model, sign-in, publishing, then refined after real use", "Every product has a working link you can open today"]],
-  ["agents", "Agents and AI", "AI tools that complete a defined task", ["A voice assistant on this site answers questions about my work", "PolyLean turns market odds into a Yes, No or Skip recommendation. The audit tool scores a website", "Currently studying machine learning alongside my degree"]],
+  ["agents", "Agents and AI", "AI tools that complete a defined task", ["A chat assistant on this site answers questions about my work", "PolyLean turns market odds into a Yes, No or Skip recommendation. The audit tool scores a website", "Currently studying machine learning alongside my degree"]],
   ["growth", "Growth", "search and marketing that connect products to buyers", ["Pinterest catalog and tag setup. Google Merchant Center feeds with complete product identifiers", "Search Console reviews, technical SEO, and Klaviyo email flows", "Tracking set up first, so every channel can be measured from the start"]]
 ];
 function stackHtml(n = 4, chips = false) {
@@ -105,8 +105,14 @@ function footer(scripts = "") {
 </div></footer>
 <button id="to-top" class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="js/site.js" defer></script>
-<div id="assistant"></div>
-<script src="js/assistant.js" defer></script>
+<button id="chat-open" class="chat-open" type="button" aria-expanded="false" aria-controls="chat-panel">Chat with me</button>
+<section id="chat-panel" class="chat-panel" aria-label="Site chat" hidden>
+  <header class="chat-head"><b>Ask about my work</b><button id="chat-close" type="button" aria-label="Close chat">&times;</button></header>
+  <div id="chat-log" class="chat-log" aria-live="polite"></div>
+  <form id="chat-form" class="chat-form"><label class="sr" for="chat-input">Your question</label><input id="chat-input" type="text" maxlength="600" autocomplete="off" placeholder="Type your question"><button id="chat-send" type="submit">Send</button></form>
+</section>
+<script src="js/chat.js" defer></script>
+
 <script src="js/lenis.min.js" defer></script>
 <script src="js/fx.js" defer></script>
 ${scripts}

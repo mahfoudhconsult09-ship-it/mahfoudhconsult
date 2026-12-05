@@ -88,14 +88,4 @@
     });
   });
 
-  // lazy voice widget
-  var fish = false;
-  function loadFish() {
-    if (fish) return; fish = true;
-    var s = doc.createElement("script");
-    s.src = "https://unpkg.com/@fishaudio/agent-widget-embed"; s.async = true; doc.body.appendChild(s);
-  }
-  if ($("fish-agent")) ["pointerdown", "keydown", "touchstart", "scroll"].forEach(function (ev) {
-    win.addEventListener(ev, loadFish, { once: true, passive: true });
-  });
 })();

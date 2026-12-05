@@ -49,7 +49,7 @@
   if (!fine || rm) return;
 
   // 1. magnetic buttons
-  all(".btn,.as-btn,.to-top").forEach(function (b) {
+  all(".btn,.to-top").forEach(function (b) {
     b.addEventListener("pointermove", function (e) {
       var r = b.getBoundingClientRect();
       b.style.transition = "transform .12s ease-out";
